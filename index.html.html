@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hey Dhruvi, Will You Be My Valentine Babyyyy?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        html {
+            height: 100%;
+            touch-action: manipulation;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: clamp(20px, 5vw, 40px) clamp(15px, 4vw, 30px);
+            border-radius: clamp(15px, 4vw, 20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        
+        h1 {
+            color: #ff4081;
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            margin-bottom: clamp(20px, 5vw, 30px);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            line-height: 1.3;
+            padding: 0 10px;
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        h1:after {
+            content: "❤";
+            position: absolute;
+            right: clamp(5px, 2vw, 15px);
+            top: -5px;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: clamp(15px, 4vw, 25px);
+            margin-top: clamp(25px, 6vw, 40px);
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        button {
+            padding: clamp(14px, 4vw, 18px) clamp(25px, 6vw, 40px);
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            touch-action: manipulation;
+            user-select: none;
+            min-width: 140px;
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #yesBtn:active {
+            background-color: #45a049;
+            transform: translateY(-2px) scale(0.98);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        @media (hover: hover) {
+            #yesBtn:hover {
+                background-color: #45a049;
+                transform: translateY(-3px);
+                box-shadow: 0 10px 18px rgba(0, 0, 0, 0.2);
+            }
+        }
+        
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2;
+        }
+        
+        #noBtn:active {
+            background-color: #da190b;
+        }
+        
+        .message {
+            margin-top: clamp(25px, 6vw, 40px);
+            padding: clamp(15px, 4vw, 25px);
+            background-color: #fff5f7;
+            border-radius: clamp(12px, 3vw, 15px);
+            display: none;
+            border-left: 4px solid #ff4081;
+            animation: fadeIn 0.8s ease;
+            text-align: left;
+        }
+        
+        .message h2 {
+            color: #ff4081;
+            margin-bottom: clamp(10px, 3vw, 15px);
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            text-align: center;
+        }
+        
+        .message p {
+            font-size: clamp(1rem, 3.5vw, 1.3rem);
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: clamp(8px, 2vw, 10px);
+            padding: 5px 0;
+        }
+        
+        .heart-icon {
+            color: #ff4081;
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            margin: 0 4px;
+            display: inline-block;
+        }
+        
+        .heart-balloon {
+            position: absolute;
+            font-size: clamp(2rem, 6vw, 2.5rem);
+            color: #ff4081;
+            z-index: 1;
+            animation: floatMobile 25s infinite linear;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+            will-change: transform;
+        }
+        
+        /* Mobile-friendly floating animation */
+        @keyframes floatMobile {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(90vw, 80vh) rotate(90deg);
+            }
+            50% {
+                transform: translate(20vw, 10vh) rotate(180deg);
+            }
+            75% {
+                transform: translate(70vw, 60vh) rotate(270deg);
+            }
+        }
+        
+        /* Desktop animation */
+        @media (min-width: 768px) {
+            .heart-balloon {
+                animation: float 20s infinite linear;
+            }
+            
+            @keyframes float {
+                0%, 100% {
+                    transform: translate(0, 0) rotate(0deg);
+                }
+                25% {
+                    transform: translate(calc(100vw - 100px), calc(100vh - 200px)) rotate(90deg);
+                }
+                50% {
+                    transform: translate(calc(100vw - 300px), 100px) rotate(180deg);
+                }
+                75% {
+                    transform: translate(200px, calc(100vh - 100px)) rotate(270deg);
+                }
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            margin-top: clamp(20px, 5vw, 30px);
+            color: #777;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+        
+        /* Optimize for very small screens */
+        @media (max-width: 350px) {
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+                min-height: 160px;
+            }
+            
+            button {
+                max-width: 100%;
+                min-width: 0;
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+        
+        /* Landscape orientation */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+                overflow-y: auto;
+            }
+            
+            .container {
+                margin: 20px 0;
+                max-width: 90%;
+            }
+            
+            h1 {
+                font-size: clamp(1.5rem, 4vh, 2rem);
+                margin-bottom: 15px;
+            }
+            
+            .buttons {
+                margin-top: 20px;
+                min-height: 100px;
+            }
+            
+            .heart-balloon {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Prevent text selection on buttons */
+        button {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Improve scrolling on mobile */
+        .message {
+            max-height: 50vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Reduce animations for users who prefer reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .heart-balloon, h1:after, #noBtn {
+                animation: none !important;
+                transition: none !important;
+            }
+            
+            #noBtn {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart Balloons with optimized sizes for mobile -->
+    <div class="heart-balloon" style="top: 5%; left: 2%; animation-delay: 0s;">❤</div>
+    <div class="heart-balloon" style="top: 15%; left: 80%; animation-delay: -5s; font-size: clamp(2.5rem, 7vw, 3rem);">❤</div>
+    <div class="heart-balloon" style="top: 65%; left: 5%; animation-delay: -10s; font-size: clamp(1.8rem, 5vw, 2.2rem);">❤</div>
+    <div class="heart-balloon" style="top: 75%; left: 75%; animation-delay: -15s; font-size: clamp(2.8rem, 8vw, 3.5rem);">❤</div>
+    <div class="heart-balloon" style="top: 35%; left: 85%; animation-delay: -20s; font-size: clamp(2rem, 6vw, 2.5rem);">❤</div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <h1>Dhruvi Will You Be My Valentine babe?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">YES <i class="fas fa-heart"></i></button>
+            <button id="noBtn">NO <i class="fas fa-times"></i></button>
+        </div>
+        
+        <div id="message" class="message">
+            <h2>I knew you'd say YES! <i class="fas fa-heart heart-icon"></i></h2>
+            <p>I'm so happy you said yes! Let's celebrate our love.</p>
+            <p><i class="fas fa-heart heart-icon"></i>  <strong>We will go to Manek Chowk</strong> <i class="fas fa-heart heart-icon"></i></p>
+            <p><i class="fas fa-clock heart-icon"></i> At <strong>12:00 PM on saturday</strong> <i class="fas fa-clock heart-icon"></i></p>
+            <p>Get ready for a magical evening together! <i class="fas fa-heart-broken heart-icon"></i> ❤️</p>
+        </div>
+        
+        <div class="footer">
+            Made with <i class="fas fa-heart" style="color: #ff4081;"></i> for my Valentine
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const message = document.getElementById('message');
+            const buttonsContainer = document.querySelector('.buttons');
+            
+            // Check if device is mobile/touch device
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            
+            // Function to move the NO button to a random position within container
+            function moveNoButton() {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const buttonRect = noBtn.getBoundingClientRect();
+                
+                // Calculate max positions within the buttons container
+                const maxX = containerRect.width - buttonRect.width - 10;
+                const maxY = containerRect.height - buttonRect.height - 10;
+                
+                // Generate random positions
+                let randomX, randomY;
+                
+                // On very small screens, ensure button stays visible
+                if (maxX <= 0 || maxY <= 0) {
+                    randomX = Math.random() * (window.innerWidth - buttonRect.width - 20);
+                    randomY = Math.random() * (window.innerHeight * 0.6 - buttonRect.height - 20);
+                    noBtn.style.position = 'fixed';
+                } else {
+                    randomX = Math.random() * maxX;
+                    randomY = Math.random() * maxY;
+                    noBtn.style.position = 'absolute';
+                }
+                
+                // Apply the new position with smooth transition
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                // Add a little rotation for fun on larger screens
+                if (window.innerWidth > 768) {
+                    noBtn.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+                }
+            }
+            
+            // Mobile-optimized event listeners
+            if (isTouchDevice) {
+                // For touch devices
+                noBtn.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    moveNoButton();
+                });
+                
+                yesBtn.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    // Small delay to prevent accidental taps
+                    setTimeout(showMessage, 100);
+                });
+                
+                // Prevent context menu on long press
+                noBtn.addEventListener('contextmenu', function(e) {
+                    e.preventDefault();
+                    return false;
+                });
+            } else {
+                // For desktop with mouse
+                noBtn.addEventListener('mouseover', moveNoButton);
+                noBtn.addEventListener('click', moveNoButton);
+            }
+            
+            // Click event for yes button (fallback)
+            yesBtn.addEventListener('click', showMessage);
+            
+            // Function to show the message
+            function showMessage() {
+                // Hide the buttons
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                
+                // Show the message with animation
+                message.style.display = 'block';
+                
+                // Create floating hearts animation
+                createCelebrationHearts();
+                
+                // Change background to more romantic color
+                document.body.style.background = 'linear-gradient(135deg, #ff7eb3, #ff758c)';
+                
+                // Scroll to message on mobile
+                if (isTouchDevice) {
+                    message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+            
+            // Optimized function to create floating hearts
+            function createCelebrationHearts() {
+                const heartCount = isTouchDevice ? 15 : 25;
+                
+                for (let i = 0; i < heartCount; i++) {
+                    setTimeout(() => {
+                        createFloatingHeart();
+                    }, i * 100);
+                }
+            }
+            
+            // Function to create a single floating heart
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.style.position = 'fixed';
+                heart.style.color = '#ff4081';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.opacity = '0.9';
+                heart.style.zIndex = '5';
+                heart.style.pointerEvents = 'none';
+                heart.style.willChange = 'transform, opacity';
+                
+                document.body.appendChild(heart);
+                
+                // Animation - optimized for performance
+                const duration = Math.random() * 3 + 2;
+                const animation = heart.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0.9 },
+                    { transform: `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                // Remove heart after animation
+                animation.onfinish = () => {
+                    heart.remove();
+                };
+                
+                // Fallback removal
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, duration * 1000 + 100);
+            }
+            
+            // Initial setup for mobile
+            if (isTouchDevice) {
+                // Make sure buttons are large enough for touch
+                yesBtn.style.minHeight = '50px';
+                noBtn.style.minHeight = '50px';
+                
+                // Adjust heart balloon animation speed for mobile
+                document.querySelectorAll('.heart-balloon').forEach(balloon => {
+                    balloon.style.animationDuration = '30s';
+                });
+            }
+            
+            // Handle window resize
+            let resizeTimeout;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    // Reposition the no button if it's visible
+                    if (noBtn.style.display !== 'none') {
+                        moveNoButton();
+                    }
+                }, 250);
+            });
+        });
+    </script>
+</body>
+</html>
